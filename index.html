@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>유튜브 영상 다운로드</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="app-title">
+    <h1 id="app-title">유튜브 영상 다운로드</h1>
+
+    <form id="download-form" class="card" novalidate>
+      <label for="urlInput" class="label">유튜브 링크</label>
+      <div class="row">
+        <input
+          id="urlInput"
+          name="url"
+          type="url"
+          inputmode="url"
+          placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX"
+          autocomplete="off"
+          aria-describedby="hint"
+          required
+        />
+        <button id="probeBtn" type="button" disabled>옵션 불러오기</button>
+      </div>
+      <p id="hint" class="hint">링크를 붙여넣고 ‘옵션 불러오기’를 누르세요.</p>
+
+      <div class="row row-2">
+        <label class="label" for="formatSelect">화질/포맷</label>
+        <select id="formatSelect" disabled>
+          <option>먼저 옵션을 불러오세요</option>
+        </select>
+        <button id="downloadBtn" type="submit" disabled>다운로드</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="progress" class="progress" hidden>
+        <div class="bar" style="width: 0%"></div>
+      </div>
+    </form>
+
+    <footer class="footer">
+      <small>
+        참고: 이 페이지는 UI만 제공합니다. 실제 다운로드는 별도의 서버에서 처리되어야 하며,
+        이용약관과 저작권을 준수하세요.
+      </small>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
